@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="hr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mrežno središte</title>
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+    <header class="zaglavlje">
+        <h1>Mrežno središte</h1>
+        <p>Odaberi stranicu iz popisa.</p>
+    </header>
+
+    <main>
+        <section id="stranice" class="mreza" aria-label="Dostupne stranice"></section>
+    </main>
+
+    <footer>
+        <p>Osobno mrežno središte</p>
+    </footer>
+
+    <script>
+        const stranice = [
+            { naziv: "LV13", putanja: "stranice/lv13/lv13.html" },
+            { naziv: "LV11", putanja: "stranice/lv11/lv11.html" },
+            { naziv: "LV10", putanja: "stranice/lv10/lv10.html" },
+            { naziv: "LV9", putanja: "stranice/lv9/lv9.html" },
+            { naziv: "LV8", putanja: "stranice/lv8/lv8.html" },
+            { naziv: "LV7", putanja: "stranice/lv7/lv7.html" }
+        ];
+
+        const spremnik = document.querySelector("#stranice");
+
+        if (stranice.length === 0) {
+            spremnik.innerHTML = '<p class="prazno">Stranice još nisu dodane.</p>';
+        } else {
+            spremnik.innerHTML = stranice.map(stranica => `
+            <a class="kartica" href="${stranica.putanja}">
+              <span>${stranica.naziv}</span>
+              <span aria-hidden="true">→</span>
+            </a>
+          `).join("");
+        }
+    </script>
+    <p style="text-align:center; font-size:10px">Još stranica će biti dodano u budućnosti, ovo je samo proba stranice</p>
+</body>
+</html>
